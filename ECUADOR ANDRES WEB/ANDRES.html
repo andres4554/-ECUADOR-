@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecuador: Latido de Tradiciones y Culturas</title>
+    <!-- Enlace a Font Awesome para iconos de redes sociales (requiere conexión a internet) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Estilos CSS integrados en el HTML. Para un proyecto grande, se recomienda un archivo style.css externo para mayor organización. -->
+    <style>
+        /* Variables CSS para facilitar la gestión de colores y fuentes */
+        :root {
+            --primary-color: #2E8B57; /* Verde Bosque */
+            --secondary-color: #F4D03F; /* Amarillo dorado, sol */
+            --accent-color: #C0392B; /* Rojo ladrillo/andes */
+            --text-dark: #333;
+            --text-light: #fefefe;
+            --bg-light: #f9f9f9;
+            --bg-dark: #2c3e50; /* Azul oscuro */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-heading: 'Georgia', serif;
+        }
+
+        /* Estilos generales del cuerpo */
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en enlaces internos */
+            overflow-x: hidden; /* Evita scroll horizontal en animaciones */
+        }
+
+        /* Contenedor principal para centrar el contenido */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(to right, var(--primary-color), #4CAF50);
+            color: var(--text-light);
+            padding: 1.5em 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            animation: fadeIn 1.5s ease-out; /* Animación de aparición */
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8em;
+            margin: 0.2em 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin: 0.5em 0;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 0.8em 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky; /* Menú pegajoso al hacer scroll */
+            top: 0;
+            z-index: 1000;
+            animation: slideInDown 1s ease-out 0.5s forwards; /* Animación de entrada */
+            opacity: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.7em 1em;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Sección Hero (Inicio) */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: url('https://source.unsplash.com/random/1600x600/?Ecuador-landscape,Andes') no-repeat center center/cover;
+            color: var(--text-light);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+            min-height: 500px; /* Asegura que la sección hero tenga una altura mínima */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 0.3em;
+            font-family: var(--font-heading);
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            animation: slideInRight 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* Galería de imágenes en el Hero */
+        .hero .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            animation: fadeIn 1.5s ease-out 1s forwards; /* Aparecen después del texto */
+            opacity: 0;
+        }
+
+        .hero .image-gallery img {
+            width: 100%;
+            max-width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero .image-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+        }
+
+        /* Secciones Destacadas (Widgets) */
+        .section-highlight {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+
+        .highlight-box {
+            background-color: var(--text-light);
+            border: 1px solid #ddd;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-top: 0;
+            font-family: var(--font-heading);
+        }
+
+        .highlight-box p {
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box img {
+            max-width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .highlight-box button {
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .highlight-box button:hover {
+            background-color: #E74C3C;
+            transform: scale(1.05);
+        }
+
+        /* Estilos para secciones de contenido general */
+        .content-section {
+            background-color: var(--text-light);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-out; /* Animación de aparición para las secciones */
+        }
+
+        .content-section h2 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-size: 2.2em;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .content-section h3 {
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .content-section p {
+            font-size: 1.05em;
+            margin-bottom: 1.2em;
+            line-height: 1.7;
+        }
+
+        .content-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .content-section ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .content-section ul li::before {
+            content: '🌿'; /* Ícono como bullet */
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .content-section .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .content-section .image-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section .image-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Estilos específicos para secciones de región (dentro de "Las Regiones de Ecuador") */
+        .region-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #e6ffe6; /* Un verde muy claro */
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .region-section h3 {
+            border-left: none;
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 10px;
+            margin-bottom: 25px;
+            font-size: 1.9em;
+        }
+        
+        /* Estilos para el Calendario de Eventos */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .event-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .event-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+
+        .event-card .date {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .event-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom:border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.2);
+        }
+
+        footer .social-icons {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        footer .social-icons a {
+            color: var(--text-light);
+            margin: 0 15px;
+            font-size: 1.8em;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-icons a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.1); /* Efecto de zoom en iconos */
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2em; }
+            header p { font-size: 1em; }
+            nav ul li { margin: 0 8px; }
+            nav a { padding: 0.5em 0.8em; }
+            .hero { padding: 60px 15px; }
+            .hero h1 { font-size: 2.8em; }
+            .hero p { font-size: 1.1em; }
+            .section-highlight { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+            .highlight-box { padding: 20px; }
+            .content-section { padding: 30px 20px; }
+            .content-section h2 { font-size: 1.8em; }
+            .content-section h3 { font-size: 1.5em; }
+            .content-section .image-gallery { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            nav ul { flex-direction: column; }
+            nav ul li { margin: 5px 0; }
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1em; }
+            .highlight-box { width: 90%; margin: 10px auto; }
+            .content-section h2 { font-size: 1.5em; }
+            .content-section h3 { font-size: 1.3em; }
+            .content-section .image-gallery { grid-template-columns: 1fr; }
+            .event-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ecuador: Latido de Tradiciones y Culturas</h1>
+        <p>Un viaje al alma diversa de los Andes, la Costa, la Amazonía y las Galápagos.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#regiones y artesanias">regiones y artesanias</a></li>
+            <li><a href="#gastronomia">Gastronomía</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <section id="home" class="hero">
+            <h1>Ecuador: Latido de Tradiciones y Culturas</h1>
+            <p>¡Bienvenido a Ecuador, una tierra donde cada paisaje cuenta una historia y cada rostro es un poema vivo de su herencia! Aquí, la exuberancia de la Amazonía se fusiona con la majestuosidad de los Andes, las playas doradas de la Costa con la singularidad de Galápagos. Pero más allá de su belleza natural, Ecuador late con una riqueza cultural inigualable: desde las ancestrales tradiciones indígenas hasta el vibrante mestizaje, pasando por la joya colonial de Cuenca. Prepárate para explorar un país donde el pasado y el presente danzan al compás de ritos, sabores y artesanías que perduran a través del tiempo.</p>
+
+            <!-- Imágenes Sugeridas para la Cabecera del Home -->
+            <div class="image-gallery">
+                <img src="Vista panorámica de los Andes con un volcán.jpg" alt="Vista panorámica de los Andes con un volcán">
+                <img src="Escena de una playa ecuatoriana al atardecer.webp" alt="Escena de una playa ecuatoriana al atardecer">
+                <img src="Detalle de artesanía ecuatoriana.jpg" alt="Detalle de artesanía ecuatoriana">
+                <img src="Calle empedrada de Cuenca con sus iglesias.jpg" alt="Calle empedrada de Cuenca con sus iglesias">
+                <img src="Canoa en un río amazónico.jpg" alt="Canoa en un río amazónico">
+            </div>
+            <div class="section-highlight">
+                <div class="highlight-box">
+                    <h3>Explora Nuestras Regiones</h3>
+                    <p>Sumérgete en la magia de la Costa, la Sierra, la Amazonía y las Galápagos. Cada región, un mundo por descubrir.</p>
+                    <img src="Mapa estilizado de Ecuador con las regiones destacadas.webp" alt="Mapa estilizado de Ecuador con las regiones destacadas">
+                    <button onclick="location.href='#regiones'">Ver Regiones</button>
+                </div>
+                <div class="highlight-box">
+                    <h3>Sumérgete en Cuenca</h3>
+                    <p>Cuenca: Patrimonio y Encanto. Explora la "Atenas del Ecuador", sus calles coloniales, artesanías únicas y profundas tradiciones.</p>
+                    <img src="Una hermosa foto de la Catedral Nueva de Cuenca al atardecer.jpg" alt="Una hermosa foto de la Catedral Nueva de Cuenca al atardecer">
+                    <button onclick="location.href='#cuenca'">Conoce Cuenca</button>
+                </div>
+                <div class="highlight-box">
+                    <h3>Sabores y Artesanías</h3>
+                    <p>El Corazón de Nuestra Cultura. Un viaje a través de los exquisitos platos y las manos prodigiosas que crean el arte ecuatoriano.</p>
+                    <img src="Una mesa colorida con platos típicos ecuatorianos y artesanías.avif" alt="Una mesa colorida con platos típicos ecuatorianos y artesanías">
+                    <button onclick="location.href='#artesanias'">Deléitate y Admira</button>
+                </div>
+                <div class="highlight-box">
+                    <h3>Calendario Cultural</h3>
+                    <p>Vive Nuestras Fiestas. No te pierdas las celebraciones que dan vida a nuestras culturas. Planifica tu próxima aventura.</p>
+                    <img src="Una foto de una festividad colorida.jpg" alt="Una foto de una festividad colorida">
+                    <button onclick="location.href='#eventos'">Ver Eventos</button>
+                </div>
+            </div>
+        </section>
+            <h2>Cuenca: La Atenas del Ecuador, Cuna de Cultura y Tradición</h2>
+            <p>Anidada en un valle interandino, Cuenca, oficialmente Santa Ana de los Ríos de Cuenca, es mucho más que una ciudad; es un poema arquitectónico y un corazón latente de tradiciones. Declarada Patrimonio Cultural de la Humanidad por la UNESCO en 1999, esta "Atenas del Ecuador" cautiva con sus empedradas calles, sus iglesias majestuosas, sus balcones floridos y la calidez de su gente. Aquí, el tiempo parece fluir a un ritmo distinto, invitándonos a explorar una riqueza cultural que se palpa en cada esquina, en cada sabor y en cada pieza de artesanía.</p>
+            <h3>Arquitectura Colonial y Belleza Urbana</h3>
+            <p>El centro histórico de Cuenca es un tesoro de estilo colonial y republicano. Sus cúpulas azules y sus fachadas de adobe y mármol rosa se alzan con elegancia, evocando un pasado glorioso. La majestuosa Catedral Nueva, con sus icónicas cúpulas de color celeste, es el símbolo de la ciudad, mientras que la Catedral Vieja guarda siglos de historia. Recorrer sus plazas arboladas, sus patios interiores llenos de flores y sus orillas del río Tomebamba es un deleite para los sentidos y un viaje a través de la historia.</p>
+            <div class="image-gallery">
+                <img src="Vista panorámica de las cúpulas de la Catedral Nueva de Cuenca.jpg" alt="Vista panorámica de las cúpulas de la Catedral Nueva de Cuenca">
+                <img src="Calle empedrada de Cuenca con sus iglesias.jpg" alt="Calles empedradas con casas coloniales y balcones floreados en Cuenca">
+                <img src="El Barranco del río Tomebamba con sus casas colgantes.webp" alt="El Barranco del río Tomebamba con sus casas colgantes">
+            </div>
+            <h3>Artesanía Cuencana: Manos que Crean Arte</h3>
+            <p>Cuenca es el epicentro de la artesanía ecuatoriana, un lugar donde las manos expertas de sus artesanos transforman materiales simples en verdaderas obras de arte, manteniendo vivas técnicas ancestrales y proyectando la identidad cultural.</p>
+            <ul>
+                <li><strong>El Sombrero de Paja Toquilla:</strong> Más que un accesorio, es un emblema de Ecuador y una joya de la artesanía cuencana. Confeccionado con la fibra de la palma Carludovica Palmata, su tejido es un arte transmitido de generación en generación, reconocido como Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO. Cada sombrero es una historia de paciencia, precisión y tradición.</li>
+                <li><strong>Cerámica y Alfarería:</strong> Los talleres cuencanos son famosos por sus creaciones en barro y arcilla, desde piezas utilitarias hasta adornos decorativos, que reflejan motivos andinos y la rica biodiversidad del país.</li>
+                <li><strong>Orfebrería y Filigrana:</strong> El oro y la plata se transforman en delicadas joyas, especialmente en la técnica de la filigrana, donde finísimos hilos de metal crean diseños complejos y elegantes, herencia de la tradición joyera española.</li>
+                <li><strong>Tejidos y Bordados:</strong> Mantas, ponchos, chales y vestimentas típicas son elaborados con lanas de alpaca, oveja y algodón, adornados con intrincados bordados que narran historias y simbolismos andinos.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="Primer plano de un sombrero de paja toquilla de alta calidad.jpg" alt="Primer plano de un sombrero de paja toquilla de alta calidad">
+                <img src="Un taller de cerámica con piezas secándose o pintándose.jpg" alt="Un taller de cerámica con piezas secándose o pintándose">
+                <img src="Detalle de artesanía ecuatoriana.jpg" alt="Detalles de joyas de filigrana cuencana">
+            </div>
+            <h3>Fiestas y Tradiciones Vivas en Cuenca</h3>
+            <p>La fe y la alegría se entrelazan en las festividades cuencanas, revelando un profundo sentido de comunidad y devoción que se manifiesta a lo largo del año.</p>
+            <ul>
+                <li><strong>La Pasada del Niño Viajero (24 de diciembre):</strong> Una de las procesiones religiosas más grandes y emotivas de América. Miles de personas, ataviadas con trajes típicos, danzan, cantan y ofrendan al Niño Jesús en un desfile lleno de color, música y profunda devoción. Es una expresión vibrante del sincretismo cultural y religioso de Cuenca.</li>
+                <li><strong>Corpus Christi (Junio):</strong> Nueve días de fiesta conocidos por los "dulces de Corpus". La ciudad se llena de coloridas alfombras florales, castillos y fuegos artificiales, con la quema de "vacas locas" y la degustación de una variedad inmensa de dulces tradicionales.</li>
+                <li><strong>Carnaval (Febrero/Marzo):</strong> Más allá de los juegos con agua y espuma, el carnaval cuencano es una explosión de sabores con platos como el mote pillo y el dulce de higos, acompañados de música y bailes.</li>
+                <li><strong>Día de Difuntos (2 de noviembre):</strong> Una celebración de recuerdo y unión familiar, marcada por la preparación y el consumo de la tradicional colada morada y las guaguas de pan, ofrendas que honran a los ancestros.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="Fotos de la Pasada del Niño Viajero con gente vestida con trajes típicos.webp" alt="Fotos de la Pasada del Niño Viajero con gente vestida con trajes típicos">
+                <img src="Mesa llena de dulces de Corpus Christi.jpg" alt="Mesa llena de dulces de Corpus Christi">
+                <img src="Guaguas de pan y colada morada.jpg" alt="Guaguas de pan y colada morada">
+            </div>
+            <h3>Gastronomía Cuencana: Un Festín para el Paladar</h3>
+            <p>La cocina cuencana es un reflejo de su tierra y sus tradiciones, ofreciendo una experiencia culinaria robusta y deliciosa que deleita a propios y extraños.</p>
+            <ul>
+                <li><strong>Mote Pillo y Mote Sucio:</strong> El mote, maíz cocido y pelado, es la base de estos platos icónicos. El "mote pillo" se prepara con huevos y leche, mientras que el "mote sucio" se mezcla con la salsa del hornado.</li>
+                <li><strong>Hornado:</strong> Cerdo entero asado al horno de leña hasta que su piel quede crujiente, servido con mote, llapingachos (tortillas de papa) y agrio. Un clásico infaltable.</li>
+                <li><strong>Cascaritas:</strong> Pequeños trozos de cuero de cerdo tostado, una delicia crujiente que se disfruta como entrada o acompañamiento.</li>
+                <li><strong>Tamales y Humitas:</strong> Envueltos en hojas de achira o maíz, estos bocadillos de masa de maíz con queso o carne son un verdadero manjar.</li>
+                <li><strong>Dulces y Bebidas:</strong> El "Canelazo" (bebida caliente de aguardiente, canela y jugo de naranjilla) para el frío andino, y el "Rosero" (bebida fría de frutas y hierbas) para refrescar, son bebidas emblemáticas. Los dulces de higos con queso y el pristiño son el broche de oro de cualquier comida.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="Un plato de mote pillo cuencano.jpg" alt="Un plato de mote pillo cuencano">
+                <img src="Hornado ecuatoriano servido en un mercado.webp" alt="Hornado ecuatoriano servido en un mercado">
+                <img src="Una copa de canelazo humeante.jpg" alt="Una copa de canelazo humeante">
+            </div>
+        </section>
+        <section id="regiones y artesanias" class="content-section">
+            <h2>Las Regiones de Ecuador: Un Mosaico de Culturas y Tradiciones</h2>
+            <p>Ecuador es un país de contrastes geográficos y culturales. Sus cuatro regiones naturales – Costa, Sierra, Amazonía y Galápagos – son universos únicos, cada uno con su propia identidad, costumbres, ritmos y sabores que, juntos, conforman la rica diversidad cultural del país.</p>
+            <div class="region-section">
+                <h3>La Costa: Ritmo y Sabor del Pacífico</h3>
+                <p>La región Litoral o Costa de Ecuador es tierra de sol, playas extensas y una cultura vibrante influenciada por la energía del océano Pacífico y la rica herencia afroecuatoriana y montubia. Sus tradiciones son tan diversas como sus paisajes, desde las llanuras fértiles hasta los manglares y las costas paradisíacas.</p>
+                <ul>
+                    <li><strong>Cultura:</strong> Predominantemente montubia y afroecuatoriana, con fuertes raíces en la agricultura y la pesca.</li>
+                    <li><strong>Tradiciones:</strong> Los "amorfinos" (versos improvisados), rodeos montubios, la marimba (música y danza afroecuatoriana), festividades patronales llenas de color y alegría.</li>
+                    <li><strong>Gastronomía:</strong> Ceviches frescos de mariscos, encebollado (sopa de pescado y yuca), encocados (platos con coco), patacones (plátano verde frito), bolones de verde, y una vasta variedad de platos con pescado y plátano.</li>
+                    <li><strong>Artesanía:</strong> Sombreros de paja toquilla (especialmente la elaboración en Montecristi), objetos de tagua ("marfil vegetal"), cestería, figuras de balsa y artesanías marinas.</li>
+                </ul>
+                <div class="image-gallery">
+                    <img src="Playa ecuatoriana al atardecer.jpg" alt="Playa ecuatoriana al atardecer">
+                    <img src="Danza de marimba afroecuatoriana.jpg" alt="Danza de marimba afroecuatoriana">
+                    <img src="Plato de ceviche ecuatoriano.jpg" alt="Plato de ceviche ecuatoriano">
+                </div>
+            </div>
+            <div class="region-section">
+                <h3>La Sierra: Andes, Paramos y Legado Ancestral</h3>
+                <p>El corazón de Ecuador lo constituyen los majestuosos Andes, una región de montañas imponentes, valles fértiles, lagunas cristalinas y un profundo legado indígena. Aquí, las culturas kichwas han mantenido vivas sus costumbres, idiomas y cosmovisiones, tejiendo un tapiz cultural inigualable con la herencia mestiza.</p>
+                <ul>
+                    <li><strong>Cultura:</strong> Rica herencia indígena (Kichwa, Puruhá, Cañari, etc.) y mestiza, con una fuerte conexión a la tierra y a las tradiciones ancestrales.</li>
+                    <li><strong>Tradiciones:</strong> El Inti Raymi (Fiesta del Sol), Corpus Christi, la Mama Negra en Latacunga, el Pase del Niño Viajero en Cuenca, mercados indígenas como el de Otavalo, fiestas de la Cosecha.</li>
+                    <li><strong>Gastronomía:</strong> Hornado (cerdo asado), locro de papa, humitas, tamales, cuy asado, fritada, empanadas de viento, y la inconfundible colada morada con guaguas de pan.</li>
+                    <li><strong>Artesanía:</strong> Textiles de Otavalo (ponchos, tapices), cerámicas de Gualaceo, tallado en madera de San Antonio de Ibarra, instrumentos musicales andinos, joyería en plata.</li>
+                </ul>
+                <div class="image-gallery">
+                    <img src="Montañas de los Andes ecuatorianos.jpg" alt="Montañas de los Andes ecuatorianos">
+                    <img src="Colorido mercado indígena de Otavalo.jpg" alt="Colorido mercado indígena de Otavalo">
+                    <img src="Plato de hornado con mote y llapingachos.jpg" alt="Plato de hornado con mote y llapingachos">
+                </div>
+            </div>
+            <div class="region-section">
+                <h3>La Amazonía: Selva Viva y Sabiduría Ancestral</h3>
+                <p>El oriente ecuatoriano, la Amazonía, es un reino de biodiversidad inigualable y hogar de diversas nacionalidades indígenas que han conservado sus formas de vida en armonía con la selva milenaria. Es una región de profundos conocimientos medicinales, rituales chamánicos y una conexión espiritual intrínseca con la naturaleza.</p>
+                <ul>
+                    <li><strong>Cultura:</strong> Nacionalidades indígenas como Shuar, Kichwa Amazónico, Huaorani, Siona, Secoya, Cofan, Zápara.</li>
+                    <li><strong>Tradiciones:</strong> Rituales de la Yacumama (Madre Agua), ceremonias de la Ayahuasca, uso de cerbatanas, cantos y danzas ancestrales, caza y pesca tradicionales, medicina natural.</li>
+                    <li><strong>Gastronomía:</strong> Maito de pescado (pescado envuelto en hojas de bijao y asado), chicha de yuca o de chonta (bebida fermentada), gusanos de palma (chontacuros), carne de monte.</li>
+                    <li><strong>Artesanía:</strong> Cerámica decorada con tintes naturales, cestos tejidos, collares de semillas y plumas, lanzas ornamentadas, hamacas.</li>
+                </ul>
+                <div class="image-gallery">
+                    <img src="Río en la Amazonía ecuatoriana con canoas.jpg" alt="Río en la Amazonía ecuatoriana con canoas">
+                    <img src="Comunidad indígena en la Amazonía.jpg" alt="Comunidad indígena en la Amazonía">
+                    <img src="Plato de maito de pescado.jpg" alt="Plato de maito de pescado">
+                </div>
+            </div>
+            <div class="region-section">
+                <h3>Galápagos: Islas Encantadas, Naturaleza Pura</h3>
+                <p>Las Islas Galápagos, un archipiélago volcánico en el Pacífico, son un laboratorio viviente de evolución y un santuario de vida silvestre único en el planeta. Aunque su cultura humana es más reciente y menos "tradicional" en el sentido continental, la vida en las islas ha forjado una identidad particular de conservación y admiración por la naturaleza.</p>
+                <ul>
+                    <li><strong>Cultura:</strong> Influenciada por los colonos de diversas partes de Ecuador y del mundo, con un fuerte énfasis en la conservación y el turismo sostenible. La vida isleña crea una comunidad unida.</li>
+                    <li><strong>Tradiciones:</strong> Celebraciones locales relacionadas con la pesca y el mar, historias de pioneros y exploradores, concienciación ambiental y proyectos de conservación.</li>
+                    <li><strong>Gastronomía:</strong> Predominan los pescados y mariscos frescos (langosta, brujo, albacora), ceviches, arroces marineros.</li>
+                    <li><strong>Artesanía:</strong> Recuerdos y objetos relacionados con la fauna marina y la geología volcánica, a menudo producidos de manera sostenible.</li>
+                </ul>
+                <div class="image-gallery">
+                    <img src="Tortuga gigante de Galápagos.jpg" alt="Tortuga gigante de Galápagos">
+                    <img src="Lobo marino en una playa de Galápagos.jpg" alt="Lobo marino en una playa de Galápagos">
+                    <img src="Paisaje volcánico de Galápagos.webp" alt="Paisaje volcánico de Galápagos">
+                </div>
+            </div>
+        <section id="gastronomia" class="content-section">
+            <h2>Gastronomía Ecuatoriana: Un Viaje de Sabores y Tradiciones</h2>
+            <p>La cocina de Ecuador es tan variada como sus paisajes, una explosión de sabores que fusiona la herencia indígena con influencias españolas y, en algunas regiones, africanas. Cada plato es una historia, una celebración de la tierra y sus productos.</p>
+            <ul>
+                <li><strong>Ceviche:</strong> Aunque hay muchas variedades, el ceviche ecuatoriano se distingue por su jugo de tomate y su acompañamiento con chifles (plátano verde frito) o canguil (palomitas de maíz). Puede ser de camarón, pescado, concha, o mixto.</li>
+                <li><strong>Encebollado:</strong> La sopa nacional por excelencia. A base de atún fresco, yuca, cebolla roja encurtida y cilantro. Un energizante popular, especialmente en la Costa.</li>
+                <li><strong>Locro de Papa:</strong> Una cremosa sopa andina a base de papas, queso y aguacate, a menudo acompañada de choclo (maíz tierno) y ají.</li>
+                <li><strong>Fritada:</strong> Trozos de carne de cerdo cocidos en su propia grasa hasta quedar dorados y crujientes, servidos con mote, papas y maduro frito.</li>
+                <li><strong>Empanadas:</strong> Desde las "de viento" (infladas, de queso, espolvoreadas con azúcar) en la Sierra, hasta las de verde (plátano) rellenas de queso o carne en la Costa.</li>
+                <li><strong>Llapingachos:</strong> Tortillas de papa rellenas de queso, doradas a la plancha, un acompañamiento común en muchos platos serranos.</li>
+                <li><strong>Colada Morada y Guaguas de Pan:</strong> Tradición del Día de Difuntos (2 de noviembre), la colada morada es una bebida espesa y dulce de frutas y harina de maíz morado, y las guaguas de pan son panes con forma de niños, a menudo decorados.</li>
+                <li><strong>Seco de Chivo/Gallina:</strong> Guisos a base de carne (cabra o gallina) cocidos lentamente en una salsa especiada, usualmente servidos con arroz y plátano maduro.</li>
+            </ul>
+            <div class="image-gallery">
+                <img src="Plato de ceviche de camarón ecuatoriano.jpg" alt="Plato de ceviche de camarón ecuatoriano">
+                <img src="Tazón de encebollado fresco.jpg" alt="Tazón de encebollado fresco">
+                <img src="Plato de locro de papa con aguacate.jpg" alt="Plato de locro de papa con aguacate">
+                <img src="Fritada de cerdo servida con acompañamientos.jpg" alt="Fritada de cerdo servida con acompañamientos">
+            </div>
+        </section>
+        <section id="eventos" class="content-section">
+            <h2>Calendario Cultural: Fiestas y Eventos que Marcan el Ritmo de Ecuador</h2>
+            <p>Ecuador es un país de celebraciones vibrantes, donde cada mes trae consigo una nueva oportunidad para vivir la cultura, la fe y la alegría de sus pueblos. Estas festividades son el corazón de sus tradiciones, un espectáculo de color, música, danza y devoción.</p>
+            <div class="event-grid">
+                <div class="event-card">
+                    <img src="Danza de Inti Raymi.jpg" alt="Danza de Inti Raymi">
+                    <h4>Inti Raymi (Fiesta del Sol)</h4>
+                    <p class="date">Junio</p>
+                    <p>Celebración ancestral andina en agradecimiento al sol y a la Pacha Mama por la cosecha. Música, danzas y ritos en varias comunidades de la Sierra.</p>
+                </div>
+                <div class="event-card">
+                    <img src="Desfile de la Mama Negra.jpg" alt="Desfile de la Mama Negra">
+                    <h4>La Mama Negra</h4>
+                    <p class="date">Septiembre (en Latacunga), Noviembre (en Latacunga)</p>
+                    <p>Una de las fiestas más singulares de Ecuador. Desfiles coloridos con personajes mitológicos y religiosos, música y baile, en honor a la Virgen de la Merced.</p>
+                </div>
+                <div class="event-card">
+                    <img src="Diablada Pillareña.jpg" alt="Diablada Pillareña">
+                    <h4>Diablada Pillareña</h4>
+                    <p class="date">1 al 6 de Enero</p>
+                    <p>En Píllaro (Tungurahua), hombres disfrazados de diablos, junto a otros personajes, danzan al ritmo de la banda de pueblo para espantar los malos espíritus. Patrimonio Cultural Inmaterial del Ecuador.</p>
+                 </div>
+                    <div class="event-card">
+                    <img src="Desfile de Carnaval en Ecuador.jpg" alt="Desfile de Carnaval en Ecuador">
+                    <h4>Carnaval en Guaranda y Ambato</h4>
+                    <p class="date">Febrero/Marzo</p>
+                    <p>Celebración llena de alegría, música, danzas, y los tradicionales juegos con agua y espuma. El Carnaval de Guaranda y la Fiesta de la Fruta y de las Flores en Ambato son los más representativos.</p>
+                </div>
+                <div class="event-card">
+                    <img src="Procesión de Semana Santa.jpeg" alt="Procesión de Semana Santa">
+                    <h4>Semana Santa</h4>
+                    <p class="date">Marzo/Abril</p>
+                    <p>Celebraciones religiosas con procesiones emotivas como la de Jesús del Gran Poder en Quito, y la elaboración de la tradicional fanesca.</p>
+                </div>
+                <div class="event-card">
+                    <img src="Celebración de Corpus Christi.jpg" alt="Celebración de Corpus Christi">
+                    <h4>Corpus Christi</h4>
+                    <p class="date">Junio</p>
+                    <p>Fiesta religiosa que combina elementos católicos e indígenas, especialmente celebrada en la Sierra. Famosa por los "dulces de Corpus" y los danzantes.</p>
+                </div>
+                <div class="event-card">
+                    <img src="Desfile de las Fiestas de Quito.jpg" alt="Desfile de las Fiestas de Quito">
+                    <h4>Fiestas de Quito</h4>
+                    <p class="date">Diciembre</p>
+                    <p>Celebración de la fundación de la capital, con desfiles, conciertos, corridas de toros, y el tradicional "Quito de mis amores".</p>
+                </div>
+                <div class="event-card">
+                    <img src="Quema de Años Viejos.jpg" alt="Quema de Años Viejos">
+                    <h4>Fin de Año (Años Viejos)</h4>
+                    <p class="date">31 de Diciembre</p>
+                    <p>Celebración de despedida del año viejo y bienvenida al nuevo, con la quema de monigotes (muñecos de papel y aserrín) que representan lo malo del año que se va. Quema de fuegos artificiales.</p>
+                </div>
+            </div>
+        </section>
+    </div> <!-- Cierre del div .container -->
+
+    <!-- Pie de Página (Footer) -->
+    <footer>
+        <p>&copy; 2026 Ecuador: Latido de Tradiciones y Culturas. Todos los derechos reservados.</p>
+        <p>Desarrollado por LUIS ANDRES PEREZ ZHAGUI.</p>   
+    </footer>
+</body>
+</html>
